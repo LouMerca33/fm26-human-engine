@@ -1,6 +1,19 @@
 # STATUS — FM26 Human Engine
 
-Dernière mise à jour : 2026-08-20 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+Dernière mise à jour : 2026-11-28 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+
+## Vérification — 2026-11-28
+
+Run de contrôle sur le périmètre « orchestration clash_vestiaire » (spec §3) : aucune
+régression à corriger, aucune note dans `NOTES_FOR_AGENT.md` (fichier absent). `HEAD` était de
+nouveau détaché sur `main` au démarrage (même symptôme que le 2026-08-20) — recheckout sur
+`main`, qui était déjà strictement à jour avec `origin/main` (rien à pousser). SDK .NET réinstallé
+dans ce conteneur (absent au démarrage, comme d'habitude dans cet environnement éphémère) et
+`dotnet test` relancé pour validation réelle : **125/125 tests passent**. Code et tests
+d'orchestration confirmés complets (déclencheurs, 3 phases, moteur `Avancer`, les 3 branches
+apaiser/couvrir/sanctionner avec leurs effets chiffrés et le risque de fuite média, interface
+`IGenerateurNarratif` + implémentation template). Conformément à la consigne anti-bruit, aucun
+commit de code n'a été fait ce run (rien à corriger ni à ajouter).
 
 ## Note d'infrastructure — 2026-08-20
 
