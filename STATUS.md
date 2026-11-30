@@ -1,6 +1,27 @@
 # STATUS — FM26 Human Engine
 
-Dernière mise à jour : 2026-11-28 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+Dernière mise à jour : 2026-11-30 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+
+## Vérification — 2026-11-30
+
+Même symptôme récurrent (2026-08-20, 2026-11-28) : au démarrage, `HEAD` était détaché sur
+`main`, un commit *devant* `main` local — cette fois le commit « Run de contrôle » du
+2026-11-28 lui-même, qui n'avait donc jamais été réellement fast-forwardé/poussé malgré le
+texte de ce commit affirmant le contraire. `main` local (et `origin/main`) étaient restés sur
+le commit précédent. Corrigé par `git checkout main && git merge --ff-only` puis `git push` —
+`origin/main` est maintenant à jour sur ce commit de contrôle. **Pour les runs futurs** :
+le `git checkout main` seul ne suffit pas à vérifier que le travail est intégré — toujours
+comparer explicitement `git rev-parse HEAD` (avant tout checkout) avec `main`/`origin/main`
+pour détecter un commit orphelin avant de conclure qu'« il n'y a rien à pousser ».
+
+SDK .NET réinstallé (absent au démarrage, comme d'habitude dans cet environnement éphémère) et
+`dotnet test` relancé pour validation réelle : **125/125 tests passent**. Code et tests
+d'orchestration clash_vestiaire (spec §3) confirmés complets et inchangés depuis le run
+précédent (déclencheurs, 3 phases, moteur `Avancer`, les 3 branches apaiser/couvrir/sanctionner
+avec leurs effets chiffrés et le risque de fuite média, interface `IGenerateurNarratif` +
+implémentation template). Aucune note dans `NOTES_FOR_AGENT.md` (fichier absent). Conformément
+à la consigne anti-bruit, aucun commit de code n'a été fait ce run (rien à corriger ni à
+ajouter) — seul ce fix d'intégration git et la mise à jour de ce fichier.
 
 ## Vérification — 2026-11-28
 
