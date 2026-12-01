@@ -1,6 +1,22 @@
 # STATUS — FM26 Human Engine
 
-Dernière mise à jour : 2026-11-30 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+Dernière mise à jour : 2026-12-01 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+
+## Vérification — 2026-12-01
+
+Run de contrôle sur le périmètre « orchestration clash_vestiaire » (spec §3). `HEAD` était
+bien sur `main`, strictement synchronisé avec `origin/main` (`dc2bc6c`, le commit de contrôle
+du 2026-11-30) — aucun commit orphelin cette fois. `NOTES_FOR_AGENT.md` absent, donc rien à
+prioriser. SDK .NET réinstallé (absent au démarrage, comme d'habitude dans cet environnement
+éphémère) et `dotnet test` relancé pour validation réelle : **125/125 tests passent**.
+Vérification rapide de l'arborescence confirme la présence de tous les fichiers attendus
+(`Orchestration/ArchetypeClashVestiaire.cs`, `DeclencheursClashVestiaire.cs`,
+`InstanceClashVestiaire.cs`, `OrchestrateurClashVestiaire.cs`, `EffetsArchetype.cs`,
+`EcritureSaveArchetype.cs`, `Narratif/IGenerateurNarratif.cs` +
+`GenerateurNarratifTemplate.cs`, et les tests correspondants). Conformément à la consigne
+anti-bruit, aucun commit de code n'a été fait ce run (rien à corriger ni à ajouter) — seul ce
+run de contrôle est consigné ici ; **aucun email envoyé** (orchestration déjà annoncée
+terminée lors d'un run précédent, pas de blocage de conception).
 
 ## Vérification — 2026-11-30
 
