@@ -2,6 +2,25 @@
 
 Dernière mise à jour : 2026-12-02 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
 
+## Vérification — 2026-12-02 (second run)
+
+Même symptôme récurrent, désormais systématique à chaque nouveau conteneur (voir runs
+précédents) : au démarrage, `HEAD` détaché sur `f167828` (le commit de contrôle du run
+précédent, déjà sur `origin/main` d'après `git fetch`), la réf locale `main` étant restée en
+retard sur `dc2bc6c`. Aucun commit perdu — juste la réf locale jamais avancée dans ce
+conteneur neuf. Corrigé par `git checkout main && git merge --ff-only f167828` (fast-forward
+pur, rien à pousser). `NOTES_FOR_AGENT.md` absent, rien à prioriser. SDK .NET réinstallé
+(absent au démarrage, comme toujours dans cet environnement éphémère, via
+`apt-get install dotnet-sdk-8.0`) et `dotnet test` relancé pour validation réelle :
+**125/125 tests passent**. Arborescence `Orchestration/` (déclencheurs, phases, orchestrateur,
+3 branches apaiser/couvrir/sanctionner, risque de fuite média, écriture save) et `Narratif/`
+(`IGenerateurNarratif` + implémentation template) confirmées complètes et inchangées ; les
+tests couvrent bien les effets chiffrés des 3 branches. Conformément à la consigne anti-bruit,
+aucun commit de code ce run (rien à corriger ni à ajouter) — seul ce fix d'intégration git
+(sans commit, simple rattrapage de réf) et la mise à jour de ce fichier. **Aucun email
+envoyé** (orchestration déjà annoncée terminée lors d'un run précédent, pas de blocage de
+conception).
+
 ## Vérification — 2026-12-02
 
 Même symptôme récurrent (2026-08-20, 2026-11-28, 2026-11-30) : au démarrage, `HEAD` était
