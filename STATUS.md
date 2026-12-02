@@ -1,6 +1,25 @@
 # STATUS — FM26 Human Engine
 
-Dernière mise à jour : 2026-12-01 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+Dernière mise à jour : 2026-12-02 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+
+## Vérification — 2026-12-02
+
+Même symptôme récurrent (2026-08-20, 2026-11-28, 2026-11-30) : au démarrage, `HEAD` était
+détaché, un commit (`69d68fa`, le « Run de contrôle » du 2026-12-01 lui-même) *devant* la
+branche locale `main` restée sur `dc2bc6c`. Différence cette fois : `origin/main` sur GitHub
+était déjà à jour sur `69d68fa` (vérifié par `git fetch` après coup) — seule la réf locale
+`main` de ce conteneur neuf n'avait jamais été avancée ; aucun commit n'avait donc été perdu,
+et le `git push` n'a rien eu à transmettre (« Everything up-to-date »). Corrigé par
+`git checkout main && git merge --ff-only 69d68fa`. `NOTES_FOR_AGENT.md` absent, rien à
+prioriser. SDK .NET réinstallé (absent au démarrage, comme d'habitude dans cet environnement
+éphémère — cette fois via `apt-get install dotnet-sdk-8.0`, le point d'accès
+`builds.dotnet.microsoft.com` du script `dotnet-install.sh` étant bloqué par le proxy réseau
+de la session, 403) et `dotnet test` relancé pour validation réelle : **125/125 tests
+passent**. Arborescence `Orchestration/` et `Narratif/` confirmée complète et inchangée.
+Conformément à la consigne anti-bruit, aucun commit de code n'a été fait ce run ; seul ce
+fix d'intégration git (sans commit, la réf locale a simplement rattrapé l'existant) et la
+mise à jour de ce fichier. **Aucun email envoyé** (orchestration déjà annoncée terminée lors
+d'un run précédent, pas de blocage de conception).
 
 ## Vérification — 2026-12-01
 
