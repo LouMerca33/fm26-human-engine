@@ -1,6 +1,23 @@
 # STATUS — FM26 Human Engine
 
-Dernière mise à jour : 2026-12-03 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+Dernière mise à jour : 2026-12-04 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+
+## Vérification — 2026-12-04
+
+Même symptôme récurrent qu'à chaque nouveau conteneur : au démarrage, `HEAD` détaché sur
+`912c701` (déjà sur `origin/main`), la réf locale `main` restée en retard sur `dc2bc6c`.
+Aucun commit perdu, corrigé par `git checkout main && git merge --ff-only origin/main`
+(fast-forward pur, rien à pousser). `NOTES_FOR_AGENT.md` absent, rien à prioriser. SDK .NET
+réinstallé (absent au démarrage, comme toujours dans cet environnement éphémère, via
+`apt-get update && apt-get install dotnet-sdk-8.0`) et `dotnet test` relancé pour validation
+réelle : **125/125 tests passent**. Arborescence `Orchestration/` (12 fichiers) et `Narratif/`
+(3 fichiers) confirmée complète et inchangée (730 lignes au total) : déclencheurs, 3 phases
+(incident / réaction_presse / conséquence_moyen_terme), orchestrateur, 3 branches
+apaiser/couvrir/sanctionner avec leurs effets chiffrés, calcul de risque de fuite média,
+écriture save, `IGenerateurNarratif` + implémentation template de repli. Conformément à la
+consigne anti-bruit, aucun commit de code ce run (rien à corriger ni à ajouter) — seule la
+mise à jour de ce fichier. **Aucun email envoyé** (orchestration déjà annoncée terminée lors
+d'un run précédent, pas de blocage de conception).
 
 ## Vérification — 2026-12-03
 
