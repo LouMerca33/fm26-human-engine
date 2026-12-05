@@ -1,6 +1,23 @@
 # STATUS — FM26 Human Engine
 
-Dernière mise à jour : 2026-12-04 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+Dernière mise à jour : 2026-12-05 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+
+## Vérification — 2026-12-05
+
+Run de contrôle sur le périmètre « orchestration clash_vestiaire » (spec §3). Cette fois,
+aucun symptôme de réf locale en retard : au démarrage `HEAD` était bien détaché mais pointait
+sur le même commit que `main` et `origin/main` (`3d37dbe`) — un simple `git checkout main`
+a suffi à rattacher `HEAD`, rien à fast-forwarder ni à pousser. `NOTES_FOR_AGENT.md` absent,
+rien à prioriser. SDK .NET réinstallé (absent au démarrage, comme toujours dans cet
+environnement éphémère, via `apt-get install dotnet-sdk-8.0`) et `dotnet test` relancé pour
+validation réelle : **125/125 tests passent**. Arborescence `Orchestration/` (12 fichiers :
+déclencheurs, 3 phases incident/réaction_presse/conséquence_moyen_terme, orchestrateur,
+3 branches apaiser/couvrir/sanctionner avec leurs effets chiffrés, calcul de risque de fuite
+média, écriture save) et `Narratif/` (3 fichiers : `IGenerateurNarratif` + implémentation
+template de repli) confirmée complète et inchangée. Conformément à la consigne anti-bruit,
+aucun commit de code ce run (rien à corriger ni à ajouter) — seule cette mise à jour de
+`STATUS.md` est commitée, à titre de run de contrôle. **Aucun email envoyé** (orchestration
+déjà annoncée terminée lors d'un run précédent, pas de blocage de conception).
 
 ## Vérification — 2026-12-04
 
