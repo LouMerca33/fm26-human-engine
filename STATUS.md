@@ -2,6 +2,20 @@
 
 Dernière mise à jour : 2026-12-05 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
 
+## Vérification — 2026-12-05 (deuxième run)
+
+Même symptôme récurrent qu'à chaque nouveau conteneur : au démarrage, `HEAD` détaché sur
+`c85c1dc` (déjà sur `origin/main`), la réf locale `main` restée en retard sur `3d37dbe`.
+Aucun commit perdu, corrigé par `git checkout main && git merge --ff-only origin/main`
+(fast-forward pur, rien à pousser). `NOTES_FOR_AGENT.md` absent, rien à prioriser. SDK .NET
+réinstallé (absent au démarrage, comme toujours dans cet environnement éphémère, via
+`apt-get install dotnet-sdk-8.0`) et `dotnet test` relancé pour validation réelle :
+**125/125 tests passent**. Arborescence `Orchestration/` (12 fichiers) et `Narratif/`
+(3 fichiers) confirmée complète et inchangée. Conformément à la consigne anti-bruit, aucun
+commit de code ce run (rien à corriger ni à ajouter) — seule cette mise à jour de
+`STATUS.md` est commitée, à titre de run de contrôle. **Aucun email envoyé** (orchestration
+déjà annoncée terminée lors d'un run précédent, pas de blocage de conception).
+
 ## Vérification — 2026-12-05
 
 Run de contrôle sur le périmètre « orchestration clash_vestiaire » (spec §3). Cette fois,
