@@ -1,6 +1,24 @@
 # STATUS — FM26 Human Engine
 
-Dernière mise à jour : 2026-12-05 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+Dernière mise à jour : 2026-12-06 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+
+## Vérification — 2026-12-06
+
+Symptôme récurrent légèrement différent cette fois : au démarrage, `HEAD` était détaché sur
+`522510a`, un commit (mise à jour `STATUS.md` du run précédent) **en avance** sur la réf
+locale `main` (`3d37dbe`) — pas en retard comme d'habitude. `git merge-base --is-ancestor`
+a confirmé que `3d37dbe` était bien ancêtre de `522510a` (aucune divergence, juste un commit
+non rattaché à une branche). `origin/main` s'est avéré déjà à `522510a` : le push d'un run
+précédent avait réussi avant que le conteneur ne se termine en laissant `HEAD` détaché.
+Corrigé par `git checkout main && git merge --ff-only 522510a` (fast-forward pur, rien à
+pousser de plus). `NOTES_FOR_AGENT.md` absent, rien à prioriser. SDK .NET réinstallé (absent
+au démarrage, comme toujours dans cet environnement éphémère, via
+`apt-get install dotnet-sdk-8.0`) et `dotnet test` relancé pour validation réelle :
+**125/125 tests passent**. Arborescence `Orchestration/` (13 fichiers) et `Narratif/`
+(3 fichiers, 16 fichiers au total) confirmée complète et inchangée. Conformément à la
+consigne anti-bruit, aucun commit de code ce run (rien à corriger ni à ajouter) — seule cette
+mise à jour de `STATUS.md` est commitée, à titre de run de contrôle. **Aucun email envoyé**
+(orchestration déjà annoncée terminée lors d'un run précédent, pas de blocage de conception).
 
 ## Vérification — 2026-12-05 (deuxième run)
 
