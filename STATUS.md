@@ -1,6 +1,31 @@
 # STATUS — FM26 Human Engine
 
-Dernière mise à jour : 2026-12-06 (run autonome Claude Code, environnement cloud sans accès FM26/BepInEx/IL2CPP).
+Dernière mise à jour : 2026-12-06 (deuxième run du jour, run autonome Claude Code, environnement
+cloud sans accès FM26/BepInEx/IL2CPP).
+
+## Vérification — 2026-12-06 (deuxième run)
+
+Même symptôme récurrent qu'à chaque nouveau conteneur, mais aggravé cette fois : au démarrage,
+`HEAD` était détaché sur `1c3c46b`, **3 commits en avance** sur la réf locale `main` ET sur
+`origin/main` (tous deux à `3d37dbe`). Les 3 commits manquants (`c85c1dc`, `522510a`, `1c3c46b`)
+se sont révélés être uniquement des mises à jour de `STATUS.md` de runs de contrôle précédents
+qui n'avaient jamais atteint `main` ni `origin` — probablement parce que le conteneur de ces
+runs s'est terminé juste après le commit en détaché, sans que le fast-forward de `main` et le
+push n'aient eu lieu. Vérifié qu'aucun n'touchait au code (`git show --stat` sur les 3, chacun
+ne modifie que `STATUS.md`) avant de les réintégrer : `git checkout main && git merge --ff-only
+1c3c46b && git push`. `origin/main` confirmé à jour après coup (`git fetch` : `origin/main` =
+`HEAD` = `1c3c46b`). Ce symptôme s'étant maintenant produit à presque chaque run depuis le début
+de ce périmètre, il semble structurel à l'environnement éphémère (le conteneur peut être recyclé
+entre le commit en détaché et l'étape fast-forward+push d'un run) plutôt qu'une erreur ponctuelle
+— aucune action corrective supplémentaire n'est nécessaire au-delà de la vérification
+systématique déjà en place à chaque run. `NOTES_FOR_AGENT.md` absent, rien à prioriser. SDK .NET réinstallé (absent au
+démarrage, comme toujours dans cet environnement éphémère, via `apt-get install dotnet-sdk-8.0`)
+et `dotnet test` relancé pour validation réelle : **125/125 tests passent**. Arborescence
+`Orchestration/` (13 fichiers) et `Narratif/` (3 fichiers, 16 fichiers au total) confirmée
+complète et inchangée. Conformément à la consigne anti-bruit, aucun commit de code ce run (rien
+à corriger ni à ajouter) — seule cette mise à jour de `STATUS.md` est commitée, à titre de run de
+contrôle. **Aucun email envoyé** (orchestration déjà annoncée terminée lors d'un run précédent,
+pas de blocage de conception).
 
 ## Vérification — 2026-12-06
 
