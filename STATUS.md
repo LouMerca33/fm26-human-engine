@@ -3,6 +3,20 @@
 Dernière mise à jour : 2026-12-11 (run autonome Claude Code, environnement cloud sans accès
 FM26/BepInEx/IL2CPP).
 
+## Vérification — 2026-12-11 (deuxième run)
+
+Même symptôme récurrent qu'à chaque nouveau conteneur : au démarrage, `HEAD` était détaché sur
+`e581ff9`, un commit (mise à jour `STATUS.md` du run précédent) en avance sur la réf locale
+`main` (`58d6b58`) mais absent d'`origin/main`. Vérifié qu'il ne touchait qu'à `STATUS.md` (`git
+show --stat`) avant de le réintégrer : `git checkout main && git merge --ff-only e581ff9 && git
+push origin main`. SDK .NET réinstallé (absent au démarrage, comme toujours dans cet
+environnement éphémère, via `apt-get install dotnet-sdk-8.0`) et `dotnet test` relancé pour
+validation réelle : **125/125 tests passent**. `NOTES_FOR_AGENT.md` absent, rien à prioriser.
+Conformément à la consigne anti-bruit (orchestration clash_vestiaire déjà annoncée complète et
+testée, rien à corriger, rien dans `NOTES_FOR_AGENT.md`), **aucun commit de code ce run** — seule
+cette mise à jour de `STATUS.md` est commitée, à titre de run de contrôle. **Aucun email envoyé**
+(pas de nouveauté, pas de blocage de conception).
+
 ## Vérification — 2026-12-11
 
 Même symptôme récurrent qu'à (presque) chaque nouveau conteneur : au démarrage, `HEAD` était
