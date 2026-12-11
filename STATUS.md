@@ -1,7 +1,22 @@
 # STATUS — FM26 Human Engine
 
-Dernière mise à jour : 2026-12-10 (run autonome Claude Code, environnement cloud sans accès
+Dernière mise à jour : 2026-12-11 (run autonome Claude Code, environnement cloud sans accès
 FM26/BepInEx/IL2CPP).
+
+## Vérification — 2026-12-11
+
+Même symptôme récurrent qu'à (presque) chaque nouveau conteneur : au démarrage, `HEAD` était
+détaché, cette fois exactement sur le même commit (`58d6b58`) que la réf locale `main` ET
+`origin/main` (les trois identiques, confirmé par `git rev-parse` et `git merge-base
+--is-ancestor` dans les deux sens) — pas de commit orphelin à rattraper cette fois, juste un
+`git checkout main` pour réattacher la branche. SDK .NET réinstallé (absent au démarrage, comme
+toujours dans cet environnement éphémère, via `apt-get install dotnet-sdk-8.0`) et `dotnet test`
+relancé pour validation réelle : **125/125 tests passent**. Arborescence confirmée inchangée
+(`Orchestration/` : 13 fichiers, `Narratif/` : 3 fichiers, 16 au total). `NOTES_FOR_AGENT.md`
+absent, rien à prioriser. Conformément à la consigne anti-bruit (orchestration clash_vestiaire
+déjà annoncée complète et testée, rien à corriger, rien dans `NOTES_FOR_AGENT.md`), **aucun
+commit de code ce run** — seule cette mise à jour de `STATUS.md` est commitée, à titre de run de
+contrôle. **Aucun email envoyé** (pas de nouveauté, pas de blocage de conception).
 
 ## Vérification — 2026-12-10
 
