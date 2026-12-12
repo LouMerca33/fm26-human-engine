@@ -3,6 +3,24 @@
 Dernière mise à jour : 2026-12-12 (run autonome Claude Code, environnement cloud sans accès
 FM26/BepInEx/IL2CPP).
 
+## Vérification — 2026-12-12 (second run)
+
+Même symptôme récurrent qu'à (presque) chaque nouveau conteneur : au démarrage, `HEAD` était
+détaché sur `57fcbb1`, un commit (mise à jour `STATUS.md` du run précédent du même jour) en
+avance sur la réf locale `main` (`58d6b58`) mais déjà présent sur `origin/main` d'après un
+`git fetch` à jour. Vérifié via `git show --stat` que ce commit ne touche qu'à `STATUS.md`
+avant de le réintégrer : `git checkout main && git merge --ff-only 57fcbb1` (fast-forward pur ;
+`git push` a confirmé `origin/main` déjà à jour, donc rien à pousser de plus). SDK .NET
+réinstallé (absent au démarrage, comme toujours dans cet environnement éphémère, via
+`apt-get install dotnet-sdk-8.0`) et `dotnet test` relancé pour validation réelle :
+**125/125 tests passent**. Arborescence confirmée inchangée (`Orchestration/` : 13 fichiers,
+`Narratif/` : 3 fichiers, 31 fichiers `.cs` au total dans `src/FM26.Engine/`).
+`NOTES_FOR_AGENT.md` absent, rien à prioriser. Conformément à la consigne anti-bruit
+(orchestration clash_vestiaire déjà annoncée complète et testée, rien à corriger, rien dans
+`NOTES_FOR_AGENT.md`), **aucun commit de code ce run** — seule cette mise à jour de `STATUS.md`
+est commitée, à titre de run de contrôle. **Aucun email envoyé** (pas de nouveauté, pas de
+blocage de conception).
+
 ## Vérification — 2026-12-12
 
 Même symptôme récurrent qu'à (presque) chaque nouveau conteneur : au démarrage, `HEAD` était
